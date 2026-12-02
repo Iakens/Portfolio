@@ -1,0 +1,214 @@
+/* === CARROUSEL HORIZONTAL SUR 2 LIGNES === */
+.project-scroller {
+  display: grid;
+  grid-template-rows: repeat(2, max-content);
+  grid-auto-flow: column;
+  grid-auto-columns: 330px; /* Largeur fixe de chaque badge */
+  gap: 1.25rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 0.75rem 0.25rem 1.5rem 0.25rem;
+  margin-top: 1.25rem;
+  scroll-snap-type: x mandatory;
+  align-items: start;
+}
+
+/* Barre de défilement personnalisée */
+.project-scroller::-webkit-scrollbar {
+  height: 8px;
+}
+
+.project-scroller::-webkit-scrollbar-track {
+  background: rgba(128, 128, 128, 0.12);
+  border-radius: 999px;
+}
+
+.project-scroller::-webkit-scrollbar-thumb {
+  background: rgba(77, 208, 225, 0.45);
+  border-radius: 999px;
+}
+
+.project-scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(77, 208, 225, 0.8);
+}
+
+/* === BADGE COMPACT & SURVOL UNIQUEMENT VISUEL === */
+.project-card {
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  height: 86px; /* Hauteur fixe identique pour tous les badges compacts */
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  background-color: var(--md-code-bg-color);
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mise en évidence au survol (sans ouvrir la carte) */
+.project-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(38, 198, 218, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Ouverture uniquement au clic (.is-expanded) */
+.project-card.is-expanded {
+  height: auto;
+  min-height: 86px;
+  align-items: flex-start;
+  transform: translateY(-2px);
+  border-color: rgba(38, 198, 218, 0.85);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+/* === ICÔNE À GAUCHE === */
+.project-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4dd0e1;
+  overflow: visible;
+}
+
+.project-icon p {
+  margin: 0 !important;
+  line-height: 1;
+}
+
+.project-icon .twemoji,
+.project-icon svg {
+  width: 44px !important;
+  height: 44px !important;
+  fill: currentColor;
+  transform: scale(1.15);
+}
+
+/* === CONTENU TEXTE & TITRE === */
+.project-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-body h3 {
+  margin: 0 !important;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--md-default-fg-color);
+}
+
+/* Description et liens masqués par défaut */
+.project-body > p,
+.project-links {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin: 0 !important;
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
+}
+
+/* Déploiement fluide uniquement quand la carte est cliquée */
+.project-card.is-expanded .project-body > p {
+  max-height: 160px;
+  opacity: 1;
+  margin-top: 0.65rem !important;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.project-card.is-expanded .project-links {
+  max-height: 100px;
+  opacity: 1;
+  margin-top: 0.75rem !important;
+}
+
+/* === LIENS D'ACTION === */
+.project-links p {
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.project-links p br {
+  display: none;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4dd0e1 !important;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.project-links a .twemoji {
+  display: inline-flex;
+  align-items: center;
+  height: 1.1em;
+}
+
+.project-links a:hover {
+  color: #80deea !important;
+  text-decoration: underline;
+}
+
+/* === ADAPTATION MOBILE : COLONNE VERTICALE UNIQUE === */
+@media screen and (max-width: 600px) {
+  .project-scroller {
+    display: flex;
+    flex-direction: column;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    gap: 0.9rem;
+    padding: 0.5rem 0 1.25rem 0;
+  }
+
+  .project-card {
+    width: 100%;
+    height: 82px;
+    padding: 0.85rem 1.1rem;
+    gap: 1rem;
+  }
+
+  .project-card.is-expanded {
+    height: auto;
+    min-height: 82px;
+  }
+
+  .project-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .project-icon .twemoji,
+  .project-icon svg {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .project-body h3 {
+    font-size: 0.98rem;
+  }
+}
+
+/* Désactive le déplacement vertical hover sur les appareils tactiles purs */
+@media (hover: none) {
+  .project-card:hover {
+    transform: none;
+  }
+}
