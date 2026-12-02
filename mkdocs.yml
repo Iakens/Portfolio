@@ -61,12 +61,11 @@ markdown_extensions:
   - md_in_html
 
 extra_javascript:
-  - https://unpkg.com
   - path: javascript/kicanvas.js
     type: module
+  - path: javascript/projects.js
 
 extra_css:
-    - stylesheets/extra.css
     - stylesheets/hero.css
     - stylesheets/badges.css
     - stylesheets/projects.css

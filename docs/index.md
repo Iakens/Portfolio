@@ -31,7 +31,7 @@ Conception de PCB sous KiCad, programmation bas niveau sur microcontrôleurs (AV
 
 # Projets
 
-<div class="project-list" markdown>
+<div class="project-scroller" markdown>
 
 <div class="project-card" markdown>
 <div class="project-icon" markdown>
@@ -42,10 +42,28 @@ Conception de PCB sous KiCad, programmation bas niveau sur microcontrôleurs (AV
 ### Learning Arduino with Registers
 
 Low-level programming for AVR micro-controller (ATmega328P) using registers.
-
 <div class="project-links" markdown>
 [:octicons-arrow-right-24: See documentation](learning-arduino-registers/index.md)  
 [:octicons-mark-github-16: View code on GitHub](https://github.com/Iakens/learning_arduino_with_registers)
+
+</div> <!-- Project-links  -->
+</div> <!-- Project-body  -->
+</div> <!-- Project-card  -->
+
+
+<div class="project-card" markdown>
+<div class="project-icon" markdown>
+:material-memory:
+</div>
+<div class="project-body" markdown>
+
+### Learning STM32 with Registers
+
+Low-level programming for ARM micro-controller (STM32F4) using registers.
+
+<div class="project-links" markdown>
+[:octicons-arrow-right-24: See documentation]
+[:octicons-mark-github-16: View code on GitHub]
 
 </div> <!-- Project-links  -->
 </div> <!-- Project-body  -->
@@ -112,4 +130,41 @@ Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM).
 </div> <!-- Project-body  -->
 </div> <!-- Project-card  -->
 
-</div> <!-- Project-list  -->
+
+<div class="project-card" markdown>
+<div class="project-icon" markdown>
+:material-robot-vacuum:
+</div>
+<div class="project-body" markdown>
+
+### Vacuum Cleaner
+
+<div class="project-links" markdown>
+[:octicons-arrow-right-24: See documentation]
+[:octicons-mark-github-16: View code on GitHub]
+
+</div> <!-- Project-links  -->
+
+</div> <!-- Project-body  -->
+</div> <!-- Project-card  -->
+
+
+<div class="project-card" markdown>
+<div class="project-icon" markdown>
+:material-robot-industrial:
+</div>
+<div class="project-body" markdown>
+
+### Robotic Arm
+
+<div class="project-links" markdown>
+[:octicons-arrow-right-24: See documentation]
+[:octicons-mark-github-16: View code on GitHub]
+
+</div> <!-- Project-links  -->
+
+</div> <!-- Project-body  -->
+</div> <!-- Project-card  -->
+
+
+</div> <!-- Project-scroller  -->
