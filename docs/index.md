@@ -10,7 +10,7 @@ hide:
 # Robotique & Systèmes Embarqués
 
 <p class="hero-subtitle">
-Conception de PCB sous KiCad, programmation bas niveau sur microcontrôleurs (AVR, STM32) et architecture robotique sous ROS2.
+Conception de PCB sous KiCad, programmation bas niveau sur microcontrôleurs (AVR, ARM) et architecture robotique sous ROS2.
 </p>
 
 <div class="hero-badges">
@@ -31,48 +31,85 @@ Conception de PCB sous KiCad, programmation bas niveau sur microcontrôleurs (AV
 
 # Projets
 
-<div class="grid cards" markdown>
+<div class="project-list" markdown>
 
--   :material-chip:{ .lg .middle } **Learning Arduino with Registers**
-
-    ---
-
-    Low-level programming for AVR micro-controller (ATmega328P) using registers.
-
-    [:octicons-arrow-right-24: See documentation](learning-arduino-registers/index.md)  
-    [:octicons-mark-github-16: View code on GitHub](https://github.com/Iakens/learning_arduino_with_registers)
-
+<div class="project-card" markdown>
+<div class="project-icon" markdown>
+:material-memory:
 </div>
+<div class="project-body" markdown>
 
-<div class="grid cards" markdown>
+### Learning Arduino with Registers
 
--   :material-chip:{ .lg .middle } **Sensorless FOC ESC**
+Low-level programming for AVR micro-controller (ATmega328P) using registers.
 
-    ---
+<div class="project-links" markdown>
+[:octicons-arrow-right-24: See documentation](learning-arduino-registers/index.md)  
+[:octicons-mark-github-16: View code on GitHub](https://github.com/Iakens/learning_arduino_with_registers)
 
-	Design of a sensorless FOC (Field Oriented Control) ESC for a single  BLDC driver.
+</div> <!-- Project-links  -->
+</div> <!-- Project-body  -->
+</div> <!-- Project-card  -->
 
-    [:octicons-arrow-right-24: See documentation](esc-foc-single-motor/index.md)  
-    [:octicons-mark-github-16: View code on GitHub](https://github.com/Iakens/ESC_FOC_Single_Motor)
+
+<div class="project-card" markdown>
+<div class="project-icon" markdown>
+:material-hexagon-slice-1:
 </div>
+<div class="project-body" markdown>
 
-<div class="grid cards" markdown>
+### Sensorless FOC ESC
 
--   :material-chip:{ .lg .middle } **Quad-rotor ESC**
+Design of a sensorless FOC (Field Oriented Control) ESC for a single  BLDC driver.
 
-    ---
+<div class="project-links" markdown>
+[:octicons-arrow-right-24: See documentation](esc-foc-single-motor/index.md)  
+[:octicons-mark-github-16: View code on GitHub](https://github.com/Iakens/ESC_FOC_Single_Motor)
 
-	Design of a quad-rotor sensorless FOC ESC .
+</div> <!-- Project-links  -->
 
+</div> <!-- Project-body  -->
+</div> <!-- Project-card  -->
+
+
+<div class="project-card" markdown>
+<div class="project-icon" markdown>
+:material-quadcopter:
 </div>
+<div class="project-body" markdown>
 
-<div class="grid cards" markdown>
+### Quad-rotor ESC
 
--   :material-chip:{ .lg .middle } **Mobile robotics**
+Design of a sensorless FOC (Field Oriented Control) ESC for a quadcopter.
 
-    ---
+<div class="project-links" markdown>
+[:octicons-arrow-right-24: See documentation]
+[:octicons-mark-github-16: View code on GitHub]
 
-	Design of a mobile platform that allow either differential drive or omnidirectionnal drive.
-    Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM)
-    
+</div> <!-- Project-links  -->
+
+</div> <!-- Project-body  -->
+</div> <!-- Project-card  -->
+
+
+<div class="project-card" markdown>
+<div class="project-icon" markdown>
+:material-robot-vacuum:
 </div>
+<div class="project-body" markdown>
+
+### Mobile robotics
+
+Design of a mobile platform that allow either differential drive or omnidirectionnal drive.
+Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM).
+
+<div class="project-links" markdown>
+[:octicons-arrow-right-24: See documentation]
+[:octicons-mark-github-16: View code on GitHub]
+
+</div> <!-- Project-links  -->
+
+</div> <!-- Project-body  -->
+</div> <!-- Project-card  -->
+
+</div> <!-- Project-list  -->

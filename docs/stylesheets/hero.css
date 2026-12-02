@@ -1,3 +1,4 @@
+/* === BANNIÈRE HÉROÏQUE === */
 .hero-banner {
   position: relative;
   padding: 3.5rem 2.5rem;
@@ -10,16 +11,13 @@
   overflow: hidden;
 }
 
-/* Motif de grille  en arrière-plan */
+/* Motif de schéma électronique / pistes PCB en arrière-plan */
 .hero-banner::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(to right, var(--md-default-fg-color--lightest) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--md-default-fg-color--lightest) 1px, transparent 1px);
-  background-size: 32px 32px;
-  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%2326c6da' stroke-width='1.2' opacity='0.32'%3E%3Cpath d='M0 20 H40 L55 35 H110'/%3E%3Ccircle cx='113' cy='35' r='3'/%3E%3Cpath d='M20 160 V115 L35 100 V65 L50 50 H95'/%3E%3Ccircle cx='98' cy='50' r='3'/%3E%3Cpath d='M160 85 H125 L110 100 H65 L50 115 V160'/%3E%3Ccircle cx='125' cy='85' r='2.5' fill='%2326c6da'/%3E%3Crect x='72' y='72' width='24' height='16' rx='2'/%3E%3Cpath d='M64 76 H72 M64 84 H72 M96 76 H104 M96 84 H104'/%3E%3Cpath d='M130 0 V25 L145 40 H160'/%3E%3Ccircle cx='130' cy='25' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
   mask-image: linear-gradient(to bottom left, black 20%, transparent 80%);
   -webkit-mask-image: linear-gradient(to bottom left, black 20%, transparent 80%);
   pointer-events: none;
@@ -64,37 +62,7 @@
   margin-bottom: 2rem;
 }
 
-/* Style de base d'un badge */
-.badge {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  font-family: var(--md-code-font-family);
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.4;
-  border-radius: 999px;
-  background-color: rgba(0, 150, 136, 0.14);
-  color: #00897b;
-  border: 1px solid rgba(0, 150, 136, 0.35);
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.badge:hover {
-  transform: translateY(-1px);
-  background-color: rgba(0, 150, 136, 0.22);
-}
-
-/* Adaptation automatique pour le thème sombre (slate) */
-[data-md-color-scheme="slate"] .badge {
-  background-color: rgba(38, 198, 218, 0.14);
-  color: #26c6da;
-  border-color: rgba(38, 198, 218, 0.35);
-}
-
-[data-md-color-scheme="slate"] .badge:hover {
-  background-color: rgba(38, 198, 218, 0.24);
-}
-
+/* === BOUTONS D'ACTION === */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -119,14 +87,12 @@
   transform: translateY(-2px);
 }
 
-/* Bouton principal  */
 .hero-actions .md-button--primary {
   background-color: #14b8a6;
   border-color: #14b8a6;
   color: #0b1116 !important;
 }
 
-/* Bouton secondaire */
 .hero-actions .md-button--primary:hover {
   background-color: #2dd4bf;
   border-color: #2dd4bf;
@@ -134,7 +100,6 @@
   box-shadow: 0 6px 20px rgba(20, 184, 166, 0.35);
 }
 
-/* Adaptation mobile */
 @media screen and (max-width: 600px) {
   .hero-banner {
     padding: 2rem 1.25rem;

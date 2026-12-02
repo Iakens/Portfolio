@@ -1,0 +1,118 @@
+/* === CARTES DE PROJETS HORIZONTALES === */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding: 1.85rem 2.25rem;
+  border-radius: 14px;
+  background-color: var(--md-code-bg-color);
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(38, 198, 218, 0.5);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* Grande icône à gauche */
+.project-icon {
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4dd0e1;
+  overflow: visible;
+}
+
+.project-icon p {
+  margin: 0 !important;
+  line-height: 1;
+}
+
+.project-icon .twemoji {
+  display: inline-flex;
+  width: 80px !important;
+  height: 80px !important;
+}
+
+.project-icon svg {
+  width: 80px !important;
+  height: 80px !important;
+  fill: currentColor;
+  transform: scale(1.75); 
+}
+
+/* Contenu texte à droite */
+.project-body {
+  flex: 1;
+}
+
+.project-body h3 {
+  margin: 0 0 0.5rem 0 !important;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+.project-body > p {
+  margin: 0 0 1.15rem 0 !important; /* Espace augmenté entre le texte et les liens */
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Liens d'action empilés l'un au-dessus de l'autre */
+.project-links p {
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem; /* Espace vertical entre les deux liens */
+}
+
+.project-links p br {
+  display: none; /* Évite un double saut de ligne si deux espaces terminent la ligne */
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #4dd0e1 !important;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.project-links a .twemoji {
+  display: inline-flex;
+  align-items: center;
+  height: 1.1em;
+}
+
+.project-links a:hover {
+  color: #80deea !important;
+  text-decoration: underline;
+}
+
+/* Adaptation mobile */
+@media screen and (max-width: 600px) {
+  .project-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+}

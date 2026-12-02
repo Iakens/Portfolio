@@ -67,3 +67,6 @@ extra_javascript:
 
 extra_css:
     - stylesheets/extra.css
+    - stylesheets/hero.css
+    - stylesheets/badges.css
+    - stylesheets/projects.css
