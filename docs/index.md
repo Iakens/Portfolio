@@ -33,7 +33,7 @@ Conception de PCB sous KiCad, programmation bas niveau sur microcontrôleurs (AV
 
 <div class="project-scroller" markdown>
 
-<div class="project-card" markdown>
+<div class="project-card" tabindex="0" markdown>
 <div class="project-icon" markdown>
 :material-memory:
 </div>
@@ -51,7 +51,7 @@ Low-level programming for AVR micro-controller (ATmega328P) using registers.
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" markdown>
+<div class="project-card" tabindex="0" markdown>
 <div class="project-icon" markdown>
 :material-memory:
 </div>
@@ -70,7 +70,7 @@ Low-level programming for ARM micro-controller (STM32F4) using registers.
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" markdown>
+<div class="project-card" tabindex="0" markdown>
 <div class="project-icon" markdown>
 :material-hexagon-slice-1:
 </div>
@@ -90,7 +90,7 @@ Design of a sensorless FOC (Field Oriented Control) ESC for a single  BLDC drive
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" markdown>
+<div class="project-card" tabindex="0" markdown>
 <div class="project-icon" markdown>
 :material-quadcopter:
 </div>
@@ -110,7 +110,7 @@ Design of a sensorless FOC (Field Oriented Control) ESC for a quadcopter.
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" markdown>
+<div class="project-card" tabindex="0" markdown>
 <div class="project-icon" markdown>
 :material-robot-vacuum:
 </div>
@@ -131,7 +131,7 @@ Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM).
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" markdown>
+<div class="project-card" tabindex="0" markdown>
 <div class="project-icon" markdown>
 :material-robot-vacuum:
 </div>
@@ -149,7 +149,7 @@ Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM).
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" markdown>
+<div class="project-card" tabindex="0" markdown>
 <div class="project-icon" markdown>
 :material-robot-industrial:
 </div>
