@@ -1,4 +1,3 @@
-// Utilisation de document$.subscribe pour supporter navigation.instant dans Material for MkDocs
 const initProjectScroller = () => {
   const scroller = document.querySelector(".project-scroller");
   const cards = document.querySelectorAll(".project-card");
@@ -9,11 +8,10 @@ const initProjectScroller = () => {
   scroller.addEventListener(
     "wheel",
     (e) => {
-      // Vérifie si le conteneur déborde réellement à l'horizontale et si le mouvement est vertical
       if (scroller.scrollWidth > scroller.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
         scroller.scrollBy({
-          left: e.deltaY * 1.5, // Multiplicateur pour un défilement fluide
+          left: e.deltaY * 1.5,
           behavior: "smooth",
         });
       }
@@ -21,48 +19,63 @@ const initProjectScroller = () => {
     { passive: false }
   );
 
-  // 2. Recadrage automatique de la page et du carrousel lors de l'expansion d'une carte
+  // 2. Recadrage automatique uniquement quand une carte est ouverte
+  const keepCardInView = (card) => {
+    setTimeout(() => {
+      if (!card.classList.contains("is-expanded")) return;
+
+      const cardRect = card.getBoundingClientRect();
+      const scrollerRect = scroller.getBoundingClientRect();
+
+      const horizontalBuffer = 24;
+      if (cardRect.right > scrollerRect.right - horizontalBuffer) {
+        scroller.scrollBy({
+          left: cardRect.right - scrollerRect.right + horizontalBuffer,
+          behavior: "smooth",
+        });
+      } else if (cardRect.left < scrollerRect.left + horizontalBuffer) {
+        scroller.scrollBy({
+          left: cardRect.left - scrollerRect.left - horizontalBuffer,
+          behavior: "smooth",
+        });
+      }
+
+      const verticalBuffer = 32;
+      const viewportHeight = window.innerHeight;
+      if (cardRect.bottom > viewportHeight - verticalBuffer) {
+        window.scrollBy({
+          top: cardRect.bottom - viewportHeight + verticalBuffer,
+          behavior: "smooth",
+        });
+      }
+    }, 260);
+  };
+
+  // 3. Clic sur une carte : ouvre celle-ci et ferme toutes les autres
   cards.forEach((card) => {
-    const keepCardInView = () => {
-      // Attend 260ms que la transition CSS max-height calcule la nouvelle taille
-      setTimeout(() => {
-        if (!card.matches(":hover") && !card.matches(":focus-within")) return;
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
 
-        const cardRect = card.getBoundingClientRect();
-        const scrollerRect = scroller.getBoundingClientRect();
+      const wasExpanded = card.classList.contains("is-expanded");
+      cards.forEach((other) => other.classList.remove("is-expanded"));
 
-        // Ajustement horizontal dans .project-scroller
-        const horizontalBuffer = 24;
-        if (cardRect.right > scrollerRect.right - horizontalBuffer) {
-          scroller.scrollBy({
-            left: cardRect.right - scrollerRect.right + horizontalBuffer,
-            behavior: "smooth",
-          });
-        } else if (cardRect.left < scrollerRect.left + horizontalBuffer) {
-          scroller.scrollBy({
-            left: cardRect.left - scrollerRect.left - horizontalBuffer,
-            behavior: "smooth",
-          });
-        }
-
-        // Ajustement vertical de la page si le bas de la carte dépasse de l'écran
-        const verticalBuffer = 32;
-        const viewportHeight = window.innerHeight;
-        if (cardRect.bottom > viewportHeight - verticalBuffer) {
-          window.scrollBy({
-            top: cardRect.bottom - viewportHeight + verticalBuffer,
-            behavior: "smooth",
-          });
-        }
-      }, 260);
-    };
-
-    card.addEventListener("mouseenter", keepCardInView);
-    card.addEventListener("focusin", keepCardInView);
+      if (!wasExpanded) {
+        card.classList.add("is-expanded");
+        keepCardInView(card);
+      }
+    });
   });
 };
 
-// S'exécute au chargement initial ET à chaque changement de page avec navigation.instant
+// Ferme toute carte ouverte si l'utilisateur clique en dehors
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".project-card")) {
+    document.querySelectorAll(".project-card.is-expanded").forEach((card) => {
+      card.classList.remove("is-expanded");
+    });
+  }
+});
+
 if (typeof document$ !== "undefined") {
   document$.subscribe(initProjectScroller);
 } else {

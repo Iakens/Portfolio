@@ -1,4 +1,4 @@
-/* === CARROUSSEL HORIZONTAL SUR 2 LIGNES  === */
+/* === CARROUSEL HORIZONTAL SUR 2 LIGNES === */
 .project-scroller {
   display: grid;
   grid-template-rows: repeat(2, max-content);
@@ -32,33 +32,42 @@
   background: rgba(77, 208, 225, 0.8);
 }
 
-/* === BADGE COMPACT & EXPANSION AU SURVOL === */
+/* === BADGE COMPACT & SURVOL UNIQUEMENT VISUEL === */
 .project-card {
   scroll-snap-align: start;
   display: flex;
   align-items: center;
   gap: 1.15rem;
-  height: 86px;
+  height: 86px; /* Hauteur fixe identique pour tous les badges compacts */
   padding: 1rem 1.25rem;
   border-radius: 14px;
   background-color: var(--md-code-bg-color);
   border: 1px solid rgba(128, 128, 128, 0.22);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.project-card:hover,
-.project-card:focus-within {
+/* Mise en évidence au survol (sans ouvrir la carte) */
+.project-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(38, 198, 218, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Ouverture uniquement au clic (.is-expanded) */
+.project-card.is-expanded {
   height: auto;
   min-height: 86px;
   align-items: flex-start;
   transform: translateY(-2px);
-  border-color: rgba(38, 198, 218, 0.5);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  border-color: rgba(38, 198, 218, 0.85);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
   z-index: 2;
 }
 
-/* Icône compacte à gauche */
+/* === ICÔNE À GAUCHE === */
 .project-icon {
   flex-shrink: 0;
   width: 48px;
@@ -80,10 +89,10 @@
   width: 44px !important;
   height: 44px !important;
   fill: currentColor;
-  transform: scale(1.15); 
+  transform: scale(1.15);
 }
 
-/* Titre visible par défaut */
+/* === CONTENU TEXTE & TITRE === */
 .project-body {
   flex: 1;
   min-width: 0;
@@ -98,18 +107,17 @@
 }
 
 /* Description et liens masqués par défaut */
-.project-body > p, 
+.project-body > p,
 .project-links {
-  margin: 0 !important; /* Espace augmenté entre le texte et les liens */
-  opacity: 0;
   max-height: 0;
+  opacity: 0;
   overflow: hidden;
+  margin: 0 !important;
   transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
 }
 
-/* Déploiement fluide au survol */
-.project-card:hover .project-body > p,
-.project-card:focus-within .project-body > p {
+/* Déploiement fluide uniquement quand la carte est cliquée */
+.project-card.is-expanded .project-body > p {
   max-height: 160px;
   opacity: 1;
   margin-top: 0.65rem !important;
@@ -118,24 +126,23 @@
   color: var(--md-default-fg-color--light);
 }
 
-.project-card:hover .project-links,
-.project-card:focus-within .project-links {
+.project-card.is-expanded .project-links {
   max-height: 100px;
   opacity: 1;
   margin-top: 0.75rem !important;
 }
 
-/* Liens d'action empilés l'un au-dessus de l'autre */
+/* === LIENS D'ACTION === */
 .project-links p {
   margin: 0 !important;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.45rem; /* Espace vertical entre les deux liens */
+  gap: 0.45rem;
 }
 
 .project-links p br {
-  display: none; /* Évite un double saut de ligne si deux espaces terminent la ligne */
+  display: none;
 }
 
 .project-links a {
@@ -146,6 +153,13 @@
   font-weight: 600;
   color: #4dd0e1 !important;
   text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.project-links a .twemoji {
+  display: inline-flex;
+  align-items: center;
+  height: 1.1em;
 }
 
 .project-links a:hover {
@@ -153,7 +167,7 @@
   text-decoration: underline;
 }
 
-/* === ADAPTATION MOBILE: COLONNE VERTICALE UNIQUE  === */
+/* === ADAPTATION MOBILE : COLONNE VERTICALE UNIQUE === */
 @media screen and (max-width: 600px) {
   .project-scroller {
     display: flex;
@@ -166,14 +180,12 @@
 
   .project-card {
     width: 100%;
-    height: 82px; /* Même hauteur compacte pour tous les badges */
+    height: 82px;
     padding: 0.85rem 1.1rem;
     gap: 1rem;
-    -webkit-tap-highlight-color: transparent;
   }
 
-  .project-card:hover,
-  .project-card:focus-within {
+  .project-card.is-expanded {
     height: auto;
     min-height: 82px;
   }
