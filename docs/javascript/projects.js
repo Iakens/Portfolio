@@ -1,83 +1,78 @@
-const initProjectScroller = () => {
-  const scroller = document.querySelector(".project-scroller");
-  const cards = document.querySelectorAll(".project-card");
+function initProjectCards() {
+  const cards = document.querySelectorAll('.project-card');
 
-  if (!scroller || !cards.length) return;
+  const updateCardAlignment = (card) => {
+    const icon = card.querySelector('.project-icon');
+    const body = card.querySelector('.project-body');
+    if (!icon || !body) return;
 
-  // 1. Défilement horizontal naturel avec la molette de la souris
-  scroller.addEventListener(
-    "wheel",
-    (e) => {
-      if (scroller.scrollWidth > scroller.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        scroller.scrollBy({
-          left: e.deltaY * 1.5,
-          behavior: "smooth",
-        });
-      }
-    },
-    { passive: false }
-  );
+    if (card.classList.contains('is-expanded')) {
+      icon.style.transform = 'translateY(0px)';
+      body.style.transform = 'translateY(0px)';
+      return;
+    }
 
-  // 2. Recadrage automatique uniquement quand une carte est ouverte
-  const keepCardInView = (card) => {
-    setTimeout(() => {
-      if (!card.classList.contains("is-expanded")) return;
+    const styles = getComputedStyle(card);
+    const padTop = parseFloat(styles.paddingTop);
+    const padBottom = parseFloat(styles.paddingBottom);
+    const borderTop = parseFloat(styles.borderTopWidth);
+    const borderBottom = parseFloat(styles.borderBottomWidth);
 
-      const cardRect = card.getBoundingClientRect();
-      const scrollerRect = scroller.getBoundingClientRect();
+    // Utilise la hauteur minimale cible (86px desktop / 82px mobile) au lieu de clientHeight en cours de transition
+    const collapsedHeight = parseFloat(styles.minHeight) || 86;
+    const innerHeight = collapsedHeight - padTop - padBottom - borderTop - borderBottom;
 
-      const horizontalBuffer = 24;
-      if (cardRect.right > scrollerRect.right - horizontalBuffer) {
-        scroller.scrollBy({
-          left: cardRect.right - scrollerRect.right + horizontalBuffer,
-          behavior: "smooth",
-        });
-      } else if (cardRect.left < scrollerRect.left + horizontalBuffer) {
-        scroller.scrollBy({
-          left: cardRect.left - scrollerRect.left - horizontalBuffer,
-          behavior: "smooth",
-        });
-      }
+    const iconOffset = Math.max(0, (innerHeight - icon.offsetHeight) / 2);
+    const title = body.querySelector('h3');
+    const titleHeight = title ? title.offsetHeight : body.offsetHeight;
+    const bodyOffset = Math.max(0, (innerHeight - titleHeight) / 2);
 
-      const verticalBuffer = 32;
-      const viewportHeight = window.innerHeight;
-      if (cardRect.bottom > viewportHeight - verticalBuffer) {
-        window.scrollBy({
-          top: cardRect.bottom - viewportHeight + verticalBuffer,
-          behavior: "smooth",
-        });
-      }
-    }, 260);
+    icon.style.transform = `translateY(${iconOffset}px)`;
+    body.style.transform = `translateY(${bodyOffset}px)`;
   };
 
-  // 3. Clic sur une carte : ouvre celle-ci et ferme toutes les autres
   cards.forEach((card) => {
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
+    if (card.dataset.initialized === 'true') {
+      updateCardAlignment(card);
+      return;
+    }
+    card.dataset.initialized = 'true';
 
-      const wasExpanded = card.classList.contains("is-expanded");
-      cards.forEach((other) => other.classList.remove("is-expanded"));
+    updateCardAlignment(card);
 
-      if (!wasExpanded) {
-        card.classList.add("is-expanded");
-        keepCardInView(card);
+    const toggleCard = (e) => {
+      if (e.target.closest('a')) return;
+
+      const willExpand = !card.classList.contains('is-expanded');
+
+      cards.forEach((otherCard) => {
+        if (otherCard !== card && otherCard.classList.contains('is-expanded')) {
+          otherCard.classList.remove('is-expanded');
+          updateCardAlignment(otherCard);
+        }
+      });
+
+      card.classList.toggle('is-expanded', willExpand);
+      updateCardAlignment(card);
+    };
+
+    card.addEventListener('click', toggleCard);
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCard(e);
       }
     });
   });
-};
 
-// Ferme toute carte ouverte si l'utilisateur clique en dehors
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".project-card")) {
-    document.querySelectorAll(".project-card.is-expanded").forEach((card) => {
-      card.classList.remove("is-expanded");
-    });
-  }
-});
+  window.addEventListener('resize', () => {
+    cards.forEach(updateCardAlignment);
+  });
+}
 
-if (typeof document$ !== "undefined") {
-  document$.subscribe(initProjectScroller);
+if (typeof document$ !== 'undefined') {
+  document$.subscribe(initProjectCards);
 } else {
-  document.addEventListener("DOMContentLoaded", initProjectScroller);
+  document.addEventListener('DOMContentLoaded', initProjectCards);
 }

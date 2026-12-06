@@ -36,9 +36,9 @@
 .project-card {
   scroll-snap-align: start;
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* Toujours aligné en haut pour permettre le décalage animé */
   gap: 1.15rem;
-  height: 86px; /* Hauteur fixe identique pour tous les badges compacts */
+  min-height: 86px;
   padding: 1rem 1.25rem;
   border-radius: 14px;
   background-color: var(--md-code-bg-color);
@@ -58,9 +58,6 @@
 
 /* Ouverture uniquement au clic (.is-expanded) */
 .project-card.is-expanded {
-  height: auto;
-  min-height: 86px;
-  align-items: flex-start;
   transform: translateY(-2px);
   border-color: rgba(38, 198, 218, 0.85);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
@@ -106,30 +103,39 @@
   color: var(--md-default-fg-color);
 }
 
-/* Description et liens masqués par défaut */
-.project-body > p,
-.project-links {
-  max-height: 0;
+/* === TRANSITION FLUIDE OUVERTURE / FERMETURE === */
+.project-details {
+  display: grid;
+  grid-template-rows: 0fr;
   opacity: 0;
-  overflow: hidden;
-  margin: 0 !important;
-  transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
+  transition: grid-template-rows 0.32s ease, opacity 0.2s ease;
 }
 
-/* Déploiement fluide uniquement quand la carte est cliquée */
-.project-card.is-expanded .project-body > p {
-  max-height: 160px;
+.project-details-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.project-card.is-expanded .project-details {
+  grid-template-rows: 1fr;
   opacity: 1;
-  margin-top: 0.65rem !important;
+  transition: grid-template-rows 0.32s ease, opacity 0.28s ease 0.08s;
+}
+
+.project-details-inner > p {
+  margin: 0.65rem 0 0 0 !important;
   font-size: 0.88rem;
   line-height: 1.5;
   color: var(--md-default-fg-color--light);
 }
 
-.project-card.is-expanded .project-links {
-  max-height: 100px;
-  opacity: 1;
+.project-links {
   margin-top: 0.75rem !important;
+}
+
+.project-icon,
+.project-body {
+  transition: transform 0.32s ease;
 }
 
 /* === LIENS D'ACTION === */
@@ -180,14 +186,9 @@
 
   .project-card {
     width: 100%;
-    height: 82px;
+    min-height: 82px;
     padding: 0.85rem 1.1rem;
     gap: 1rem;
-  }
-
-  .project-card.is-expanded {
-    height: auto;
-    min-height: 82px;
   }
 
   .project-icon {
