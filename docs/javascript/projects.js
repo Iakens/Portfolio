@@ -7,7 +7,7 @@ function initProjectCards() {
     if (!icon || !body) return;
 
     if (card.classList.contains('is-expanded')) {
-      icon.style.transform = 'translateY(0px)';
+      icon.style.transform = 'none';
       body.style.transform = 'translateY(0px)';
       return;
     }
@@ -18,25 +18,37 @@ function initProjectCards() {
     const borderTop = parseFloat(styles.borderTopWidth);
     const borderBottom = parseFloat(styles.borderBottomWidth);
 
-    // Utilise la hauteur minimale cible (86px desktop / 82px mobile) au lieu de clientHeight en cours de transition
-    const collapsedHeight = parseFloat(styles.minHeight) || 86;
+    const collapsedHeight = card.clientHeight || parseFloat(styles.height) || 122;
     const innerHeight = collapsedHeight - padTop - padBottom - borderTop - borderBottom;
 
-    const iconOffset = Math.max(0, (innerHeight - icon.offsetHeight) / 2);
     const title = body.querySelector('h3');
     const titleHeight = title ? title.offsetHeight : body.offsetHeight;
     const bodyOffset = Math.max(0, (innerHeight - titleHeight) / 2);
 
-    icon.style.transform = `translateY(${iconOffset}px)`;
+    icon.style.transform = 'none';
     body.style.transform = `translateY(${bodyOffset}px)`;
   };
 
   cards.forEach((card) => {
+    card.querySelectorAll('.project-links a').forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href || href.trim() === '' || href.trim() === '#') {
+        link.remove();
+      }
+    });
+
+    card.querySelectorAll('.project-links').forEach((linksContainer) => {
+      if (linksContainer.querySelectorAll('a').length === 0) {
+        linksContainer.remove();
+      }
+    });
+
     if (card.dataset.initialized === 'true') {
       updateCardAlignment(card);
       return;
     }
     card.dataset.initialized = 'true';
+    card.setAttribute('aria-expanded', card.classList.contains('is-expanded') ? 'true' : 'false');
 
     updateCardAlignment(card);
 
@@ -48,11 +60,13 @@ function initProjectCards() {
       cards.forEach((otherCard) => {
         if (otherCard !== card && otherCard.classList.contains('is-expanded')) {
           otherCard.classList.remove('is-expanded');
+          otherCard.setAttribute('aria-expanded', 'false');
           updateCardAlignment(otherCard);
         }
       });
 
       card.classList.toggle('is-expanded', willExpand);
+      card.setAttribute('aria-expanded', willExpand ? 'true' : 'false');
       updateCardAlignment(card);
     };
 

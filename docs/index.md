@@ -7,10 +7,10 @@ hide:
 <div class="hero-banner" markdown>
 <div class="hero-content" markdown>
 
-# Robotique & Systèmes Embarqués
+# Robotics & Embedded Systems
 
 <p class="hero-subtitle">
-Conception de PCB sous KiCad, programmation bas niveau sur microcontrôleurs (AVR, ARM) et architecture robotique sous ROS2.
+PCB design, low-level programming for microcontrollers, and robotics architecture.
 </p>
 
 <div class="hero-badges">
@@ -22,18 +22,19 @@ Conception de PCB sous KiCad, programmation bas niveau sur microcontrôleurs (AV
 </div>
 
 <div class="hero-actions" markdown>
-[Explorer les projets :octicons-arrow-down-24:](#projets){ .md-button .md-button--primary }
-[Mon GitHub :fontawesome-brands-github:](https://github.com/Iakens){ .md-button } 
+[Explore Projects :octicons-arrow-down-24:](#projects){ .md-button .md-button--primary }
+[My GitHub :fontawesome-brands-github:](https://github.com/Iakens){ .md-button } 
 </div>
 
 </div>
 </div>
 
-# Projets
+# Projects
 
 <div class="project-scroller" markdown>
 
-<div class="project-card" tabindex="0" markdown>
+<div class="project-card" data-status="in-progress" tabindex="0" markdown>
+<span class="project-status status-in-progress">In Progress</span>
 <div class="project-icon" markdown>
 :material-memory:
 </div>
@@ -46,8 +47,8 @@ Conception de PCB sous KiCad, programmation bas niveau sur microcontrôleurs (AV
 Low-level programming for AVR micro-controller (ATmega328P) using registers.
 
 <div class="project-links" markdown>
-[:octicons-arrow-right-24: See documentation](learning-arduino-registers/index.md) 
-[:octicons-mark-github-16: View code on GitHub](https://github.com/Iakens/learning_arduino_with_registers) 
+[:octicons-arrow-right-24: Documentation](learning-arduino-registers/index.md)
+[:octicons-mark-github-16: GitHub](https://github.com/Iakens/learning_arduino_with_registers)
 </div> <!-- Project-links  -->
 </div> <!-- Project-details-inner  -->
 </div> <!-- Project-details  -->
@@ -56,7 +57,8 @@ Low-level programming for AVR micro-controller (ATmega328P) using registers.
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" tabindex="0" markdown>
+<div class="project-card" data-status="not-started" tabindex="0" markdown>
+<span class="project-status status-not-started">Not Started</span>
 <div class="project-icon" markdown>
 :material-memory:
 </div>
@@ -67,11 +69,6 @@ Low-level programming for AVR micro-controller (ATmega328P) using registers.
 <div class="project-details" markdown>
 <div class="project-details-inner" markdown>
 Low-level programming for ARM micro-controller (STM32F4) using registers.
-
-<div class="project-links" markdown>
-[:octicons-arrow-right-24: See documentation]  
-[:octicons-mark-github-16: View code on GitHub]
-</div> <!-- Project-links  -->
 </div> <!-- Project-details-inner  -->
 </div> <!-- Project-details  -->
 
@@ -79,7 +76,8 @@ Low-level programming for ARM micro-controller (STM32F4) using registers.
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" tabindex="0" markdown>
+<div class="project-card" data-status="in-progress" tabindex="0" markdown>
+<span class="project-status status-in-progress">In Progress</span>
 <div class="project-icon" markdown>
 :material-hexagon-slice-1:
 </div>
@@ -92,8 +90,8 @@ Low-level programming for ARM micro-controller (STM32F4) using registers.
 Design of a sensorless FOC (Field Oriented Control) ESC for a single BLDC driver.
 
 <div class="project-links" markdown>
-[:octicons-arrow-right-24: See documentation](esc-foc-single-motor/index.md)  
-[:octicons-mark-github-16: View code on GitHub](https://github.com/Iakens/ESC_FOC_Single_Motor)
+[:octicons-arrow-right-24: Documentation](esc-foc-single-motor/index.md)
+[:octicons-mark-github-16: GitHub](https://github.com/Iakens/ESC_FOC_Single_Motor)
 </div> <!-- Project-links  -->
 </div> <!-- Project-details-inner  -->
 </div> <!-- Project-details  -->
@@ -102,7 +100,8 @@ Design of a sensorless FOC (Field Oriented Control) ESC for a single BLDC driver
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" tabindex="0" markdown>
+<div class="project-card" data-status="not-started" tabindex="0" markdown>
+<span class="project-status status-not-started">Not Started</span>
 <div class="project-icon" markdown>
 :material-quadcopter:
 </div>
@@ -113,11 +112,6 @@ Design of a sensorless FOC (Field Oriented Control) ESC for a single BLDC driver
 <div class="project-details" markdown>
 <div class="project-details-inner" markdown>
 Design of a sensorless FOC (Field Oriented Control) ESC for a quadcopter.
-
-<div class="project-links" markdown>
-[:octicons-arrow-right-24: See documentation]  
-[:octicons-mark-github-16: View code on GitHub]
-</div> <!-- Project-links  -->
 </div> <!-- Project-details-inner  -->
 </div> <!-- Project-details  -->
 
@@ -125,7 +119,8 @@ Design of a sensorless FOC (Field Oriented Control) ESC for a quadcopter.
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" tabindex="0" markdown>
+<div class="project-card" data-status="not-started" tabindex="0" markdown>
+<span class="project-status status-not-started">Not Started</span>
 <div class="project-icon" markdown>
 :material-robot-vacuum:
 </div>
@@ -137,11 +132,6 @@ Design of a sensorless FOC (Field Oriented Control) ESC for a quadcopter.
 <div class="project-details-inner" markdown>
 Design of a mobile platform that allow either differential drive or omnidirectionnal drive.
 Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM).
-
-<div class="project-links" markdown>
-[:octicons-arrow-right-24: See documentation]  
-[:octicons-mark-github-16: View code on GitHub]
-</div> <!-- Project-links  -->
 </div> <!-- Project-details-inner  -->
 </div> <!-- Project-details  -->
 
@@ -149,7 +139,8 @@ Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM).
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" tabindex="0" markdown>
+<div class="project-card" data-status="not-started" tabindex="0" markdown>
+<span class="project-status status-not-started">Not Started</span>
 <div class="project-icon" markdown>
 :material-robot-vacuum:
 </div>
@@ -159,10 +150,6 @@ Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM).
 
 <div class="project-details" markdown>
 <div class="project-details-inner" markdown>
-<div class="project-links" markdown>
-[:octicons-arrow-right-24: See documentation]  
-[:octicons-mark-github-16: View code on GitHub]
-</div> <!-- Project-links  -->
 </div> <!-- Project-details-inner  -->
 </div> <!-- Project-details  -->
 
@@ -170,7 +157,8 @@ Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM).
 </div> <!-- Project-card  -->
 
 
-<div class="project-card" tabindex="0" markdown>
+<div class="project-card" data-status="not-started" tabindex="0" markdown>
+<span class="project-status status-not-started">Not Started</span>
 <div class="project-icon" markdown>
 :material-robot-industrial:
 </div>
@@ -180,10 +168,6 @@ Study of Data Fusion (Kalman Filter, ...) and Navigation Algorithms (SLAM).
 
 <div class="project-details" markdown>
 <div class="project-details-inner" markdown>
-<div class="project-links" markdown>
-[:octicons-arrow-right-24: See documentation]  
-[:octicons-mark-github-16: View code on GitHub]
-</div> <!-- Project-links  -->
 </div> <!-- Project-details-inner  -->
 </div> <!-- Project-details  -->
 

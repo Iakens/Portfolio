@@ -10,7 +10,7 @@
   padding: 0.75rem 0.25rem 1.5rem 0.25rem;
   margin-top: 1.25rem;
   scroll-snap-type: x mandatory;
-  align-items: start;
+  align-items: stretch;
 }
 
 /* Barre de défilement personnalisée */
@@ -34,12 +34,16 @@
 
 /* === BADGE COMPACT & SURVOL UNIQUEMENT VISUEL === */
 .project-card {
+  position: relative;
   scroll-snap-align: start;
   display: flex;
-  align-items: flex-start; /* Toujours aligné en haut pour permettre le décalage animé */
+  align-items: flex-start;
   gap: 1.15rem;
-  min-height: 86px;
-  padding: 1rem 1.25rem;
+  width: 330px;
+  min-width: 330px;
+  max-width: 330px;
+  height: 122px;
+  padding: 0.9rem 1.25rem 1rem 1.25rem;
   border-radius: 14px;
   background-color: var(--md-code-bg-color);
   border: 1px solid rgba(128, 128, 128, 0.22);
@@ -49,6 +53,18 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.project-card.is-expanded {
+  height: auto;
+  min-height: 122px;
+  width: 330px;
+  min-width: 330px;
+  max-width: 330px;
+  transform: translateY(-2px);
+  border-color: rgba(38, 198, 218, 0.85);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
 /* Mise en évidence au survol (sans ouvrir la carte) */
 .project-card:hover {
   transform: translateY(-2px);
@@ -56,19 +72,55 @@
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
-/* Ouverture uniquement au clic (.is-expanded) */
-.project-card.is-expanded {
-  transform: translateY(-2px);
-  border-color: rgba(38, 198, 218, 0.85);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
-  z-index: 2;
+/* === EN-TÊTE TITRE + STATUT === */
+.project-status {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  line-height: 1.2;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.project-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-completed {
+  color: #4ade80;
+  background-color: rgba(74, 222, 128, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.status-in-progress {
+  color: #4dd0e1;
+  background-color: rgba(77, 208, 225, 0.14);
+  border: 1px solid rgba(77, 208, 225, 0.35);
+}
+
+.status-not-started {
+  color: #9ca3af;
+  background-color: rgba(156, 163, 175, 0.14);
+  border: 1px solid rgba(156, 163, 175, 0.3);
 }
 
 /* === ICÔNE À GAUCHE === */
 .project-icon {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -79,28 +131,44 @@
 .project-icon p {
   margin: 0 !important;
   line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .project-icon .twemoji,
 .project-icon svg {
-  width: 44px !important;
-  height: 44px !important;
+  width: 52px !important;
+  height: 52px !important;
   fill: currentColor;
-  transform: scale(1.15);
+  transform: translateX(-4px) scale(1.12);
 }
 
 /* === CONTENU TEXTE & TITRE === */
 .project-body {
-  flex: 1;
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
+  align-self: flex-start;
 }
 
 .project-body h3 {
   margin: 0 !important;
-  font-size: 1.05rem;
+  padding-top: 1.15rem; /* Toujours sous le badge de statut en haut à droite */
+  padding-right: 0;
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.28;
   color: var(--md-default-fg-color);
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+/* Quand la carte est dépliée, le titre garde sa largeur normale sans être écrasé */
+.project-card.is-expanded .project-body h3 {
+  padding-right: 0;
+  padding-top: 1.15rem; /* Dégage le coin supérieur droit où se trouve le statut */
 }
 
 /* === TRANSITION FLUIDE OUVERTURE / FERMETURE === */
@@ -108,6 +176,7 @@
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
+  width: 100%;
   transition: grid-template-rows 0.32s ease, opacity 0.2s ease;
 }
 
@@ -130,7 +199,7 @@
 }
 
 .project-links {
-  margin-top: 0.75rem !important;
+  margin-top: 0.85rem !important;
 }
 
 .project-icon,
@@ -184,26 +253,43 @@
     padding: 0.5rem 0 1.25rem 0;
   }
 
-  .project-card {
+  .project-card,
+  .project-card.is-expanded {
     width: 100%;
-    min-height: 82px;
+    min-width: 0;
+    max-width: 100%;
+    height: 116px;
     padding: 0.85rem 1.1rem;
     gap: 1rem;
   }
 
+  .project-card.is-expanded {
+    height: auto;
+    min-height: 116px;
+  }
+    
   .project-icon {
-    width: 40px;
-    height: 40px;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 100%;
   }
 
   .project-icon .twemoji,
   .project-icon svg {
-    width: 36px !important;
-    height: 36px !important;
+    width: 42px !important;
+    height: 42px !important;
+    transform: translateX(-3px) scale(1.08);
   }
 
   .project-body h3 {
-    font-size: 0.98rem;
+    padding-top: 1.15rem;
+    padding-right: 0;
+    font-size: 0.96rem;
+  }
+
+  .project-card.is-expanded .project-body h3 {
+    padding-right: 0;
+    padding-top: 1.15rem;
   }
 }
 
