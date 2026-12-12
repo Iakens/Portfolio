@@ -1,0 +1,110 @@
+/* === BANNIÈRE HÉROÏQUE === */
+.hero-banner {
+  position: relative;
+  padding: 3.5rem 2.5rem;
+  margin-bottom: 2.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: 
+    radial-gradient(circle at top right, color-mix(in srgb, var(--md-accent-fg-color) 18%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--md-code-bg-color) 0%, var(--md-default-bg-color) 100%);
+  overflow: hidden;
+}
+
+/* Motif de schéma électronique / pistes PCB en arrière-plan */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%2326c6da' stroke-width='1.2' opacity='0.32'%3E%3Cpath d='M0 20 H40 L55 35 H110'/%3E%3Ccircle cx='113' cy='35' r='3'/%3E%3Cpath d='M20 160 V115 L35 100 V65 L50 50 H95'/%3E%3Ccircle cx='98' cy='50' r='3'/%3E%3Cpath d='M160 85 H125 L110 100 H65 L50 115 V160'/%3E%3Ccircle cx='125' cy='85' r='2.5' fill='%2326c6da'/%3E%3Crect x='72' y='72' width='24' height='16' rx='2'/%3E%3Cpath d='M64 76 H72 M64 84 H72 M96 76 H104 M96 84 H104'/%3E%3Cpath d='M130 0 V25 L145 40 H160'/%3E%3Ccircle cx='130' cy='25' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mask-image: linear-gradient(to bottom left, black 20%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to bottom left, black 20%, transparent 80%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-family: var(--md-code-font-family);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-accent-fg-color);
+  margin-bottom: 0.75rem;
+}
+
+.hero-banner h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 1rem 0;
+  color: var(--md-default-fg-color);
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: 1.5rem;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+/* === BOUTONS D'ACTION === */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hero-actions .md-button {
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid rgba(38, 198, 218, 0.35);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--md-default-fg-color);
+  transition: all 0.2s ease;
+}
+
+.hero-actions .md-button:hover {
+  border-color: #26c6da;
+  background-color: rgba(38, 198, 218, 0.12);
+  color: #26c6da;
+  transform: translateY(-2px);
+}
+
+.hero-actions .md-button--primary {
+  background-color: #14b8a6;
+  border-color: #14b8a6;
+  color: #0b1116 !important;
+}
+
+.hero-actions .md-button--primary:hover {
+  background-color: #2dd4bf;
+  border-color: #2dd4bf;
+  color: #0b1116 !important;
+  box-shadow: 0 6px 20px rgba(20, 184, 166, 0.35);
+}
+
+@media screen and (max-width: 600px) {
+  .hero-banner {
+    padding: 2rem 1.25rem;
+  }
+  .hero-banner h1 {
+    font-size: 1.8rem;
+  }
+}

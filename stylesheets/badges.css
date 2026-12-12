@@ -1,0 +1,29 @@
+/* === BADGES DE COMPÉTENCES === */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 999px;
+  background-color: rgba(0, 150, 136, 0.14);
+  color: #00897b;
+  border: 1px solid rgba(0, 150, 136, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.badge:hover {
+  transform: translateY(-1px);
+  background-color: rgba(0, 150, 136, 0.22);
+}
+
+[data-md-color-scheme="slate"] .badge {
+  background-color: rgba(38, 198, 218, 0.14);
+  color: #26c6da;
+  border-color: rgba(38, 198, 218, 0.35);
+}
+
+[data-md-color-scheme="slate"] .badge:hover {
+  background-color: rgba(38, 198, 218, 0.24);
+}
