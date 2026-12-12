@@ -4,29 +4,62 @@ function initProjectCards() {
   const updateCardAlignment = (card) => {
     const icon = card.querySelector('.project-icon');
     const body = card.querySelector('.project-body');
-    if (!icon || !body) return;
+    if (icon) icon.style.transform = '';
+    if (body) body.style.transform = '';
+  };
 
-    if (card.classList.contains('is-expanded')) {
-      icon.style.transform = 'none';
-      body.style.transform = 'translateY(0px)';
-      return;
+  const scrollCardIntoViewIfNeeded = (card) => {
+    if (!card.classList.contains('is-expanded')) return;
+
+    const scroller = card.closest('.project-scroller');
+    const margin = 16;
+
+    // 1. Décalage horizontal dans le carrousel (.project-scroller) si le badge dépasse à gauche ou à droite
+    if (scroller && scroller.scrollWidth > scroller.clientWidth + 1) {
+      const scrollerRect = scroller.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+
+      let deltaX = 0;
+      if (cardRect.right > scrollerRect.right - margin) {
+        deltaX = cardRect.right - (scrollerRect.right - margin);
+      } else if (cardRect.left < scrollerRect.left + margin) {
+        deltaX = cardRect.left - (scrollerRect.left + margin);
+      }
+
+      if (Math.abs(deltaX) > 1) {
+        scroller.scrollBy({
+          left: deltaX,
+          behavior: 'smooth',
+        });
+      }
     }
 
-    const styles = getComputedStyle(card);
-    const padTop = parseFloat(styles.paddingTop);
-    const padBottom = parseFloat(styles.paddingBottom);
-    const borderTop = parseFloat(styles.borderTopWidth);
-    const borderBottom = parseFloat(styles.borderBottomWidth);
+    // 2. Décalage vertical de la fenêtre si le bas (ou le haut) du badge dépasse l'écran
+    const runVerticalCheck = () => {
+      const rect = card.getBoundingClientRect();
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      let deltaY = 0;
 
-    const collapsedHeight = card.clientHeight || parseFloat(styles.height) || 122;
-    const innerHeight = collapsedHeight - padTop - padBottom - borderTop - borderBottom;
+      if (rect.bottom > viewportHeight - margin) {
+        deltaY = rect.bottom - (viewportHeight - margin);
+      } else if (rect.top < margin) {
+        deltaY = rect.top - margin;
+      }
 
-    const title = body.querySelector('h3');
-    const titleHeight = title ? title.offsetHeight : body.offsetHeight;
-    const bodyOffset = Math.max(0, (innerHeight - titleHeight) / 2);
+      if (Math.abs(deltaY) > 1) {
+        window.scrollBy({
+          top: deltaY,
+          behavior: 'smooth',
+        });
+      }
+    };
 
-    icon.style.transform = 'none';
-    body.style.transform = `translateY(${bodyOffset}px)`;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        runVerticalCheck();
+        setTimeout(runVerticalCheck, 320);
+      });
+    });
   };
 
   cards.forEach((card) => {
@@ -68,6 +101,10 @@ function initProjectCards() {
       card.classList.toggle('is-expanded', willExpand);
       card.setAttribute('aria-expanded', willExpand ? 'true' : 'false');
       updateCardAlignment(card);
+
+      if (willExpand) {
+        scrollCardIntoViewIfNeeded(card);
+      }
     };
 
     card.addEventListener('click', toggleCard);
